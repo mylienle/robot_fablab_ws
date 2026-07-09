@@ -1,21 +1,19 @@
 #pragma once
 
-#include <ros/ros.h>
-#include <nav_msgs/Odometry.h>
+#include <rclcpp/rclcpp.hpp>
+#include <nav_msgs/msg/odometry.hpp>
 #include <mutex>
 
-// ===== encoder-only state =====
 extern float x;
 extern float y;
 extern float wheel_yaw;
 extern std::mutex wheel_odom_mutex;
 
-// ===== API =====
 double normalizeAngle(double a);
 
 void updateWheelOdometry(
     float vel_left,
     float vel_right,
-    ros::Publisher& wheel_odom_pub,
-    ros::Time& last_time
-);
+    const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr & wheel_odom_pub,
+    rclcpp::Time & last_time,
+    const rclcpp::Clock::SharedPtr & clock);

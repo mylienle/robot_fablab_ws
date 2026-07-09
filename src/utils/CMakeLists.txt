@@ -1,46 +1,21 @@
-cmake_minimum_required(VERSION 3.0.2)
+cmake_minimum_required(VERSION 3.8)
 project(utils)
 
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
-find_package(catkin REQUIRED COMPONENTS
-    roscpp
-    geometry_msgs
-    std_msgs
-    message_generation)
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
-# Generate messages in the 'msg' folder
-add_message_files(
-  DIRECTORY msg
-  FILES
-  waypoints.msg
-  cmd_vel.msg
-  pose_robot.msg
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/waypoints.msg"
+  "msg/cmd_vel.msg"
+  "msg/pose_robot.msg"
+  DEPENDENCIES std_msgs geometry_msgs
 )
 
-
-generate_messages(
-  DEPENDENCIES
-  std_msgs
-  geometry_msgs
-    # Or other packages containing msgs
-)
-
-
-catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES utils
-   CATKIN_DEPENDS message_runtime std_msgs geometry_msgs
-#  DEPENDS system_lib
-)
-
-###########
-## Build ##
-###########
-
-## Specify additional locations of header files
-## Your package locations should be listed before other locations
-include_directories(
-# include
-# ${catkin_INCLUDE_DIRS}
-)
-
+ament_export_dependencies(rosidl_default_runtime)
+ament_package()

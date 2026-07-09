@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 from mqtt_base import MQTTTemplate, get_topic
 import sys
@@ -27,7 +27,7 @@ def main():
             publisher.publish_telemetry_once(imu, odom, send)
         except ValueError:
             print("Error: All arguments must be integers")
-            print("Usage: python2 telemetry_publisher.py <imu> <odom> <send>")
+            print("Usage: python3 telemetry_publisher.py <imu> <odom> <send>")
             sys.exit(1)
         except Exception as e:
             print("Error: {}".format(e))

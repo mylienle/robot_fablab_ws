@@ -1,44 +1,47 @@
-#include <ros/ros.h>
-#include <sensor_msgs/LaserScan.h>
+#include <rclcpp/rclcpp.hpp>
+#include <sensor_msgs/msg/laser_scan.hpp>
+#include <cmath>
+#include <algorithm>
 
-class ObstacleDetector
+class ObstacleDetector : public rclcpp::Node
 {
 public:
     ObstacleDetector()
+    : Node("front_obstacle_detector")
     {
-        ros::NodeHandle nh;
-        scan_sub_ = nh.subscribe("/scan", 10, &ObstacleDetector::scanCallback, this);
+        this->declare_parameter("front_angle_range", 15.0);
+        this->declare_parameter("obstacle_threshold", 0.8);
 
-        // Parameters
-        nh.param("front_angle_range", front_angle_range_, 15.0);   // ±15° phía trước
-        nh.param("obstacle_threshold", obstacle_threshold_, 0.8);  // mét
+        front_angle_range_ = this->get_parameter("front_angle_range").as_double();
+        obstacle_threshold_ = this->get_parameter("obstacle_threshold").as_double();
+
+        scan_sub_ = this->create_subscription<sensor_msgs::msg::LaserScan>(
+            "/scan", 10,
+            std::bind(&ObstacleDetector::scanCallback, this, std::placeholders::_1));
     }
 
 private:
-    ros::Subscriber scan_sub_;
+    rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr scan_sub_;
     double front_angle_range_;
     double obstacle_threshold_;
 
-    void scanCallback(const sensor_msgs::LaserScan::ConstPtr& msg)
+    void scanCallback(const sensor_msgs::msg::LaserScan::SharedPtr msg)
     {
-        int total_beams = msg->ranges.size();
+        int total_beams = static_cast<int>(msg->ranges.size());
 
-        // Each beam angle (radians)
         double angle_increment = msg->angle_increment;
         double angle_min = msg->angle_min;
 
-        // Convert angle range to radians
         double range_rad = front_angle_range_ * M_PI / 180.0;
 
-        // Indices for front sector
-        int start_idx = (int)((0 - range_rad - angle_min) / angle_increment);
-        int end_idx   = (int)((0 + range_rad - angle_min) / angle_increment);
+        int start_idx = static_cast<int>((0 - range_rad - angle_min) / angle_increment);
+        int end_idx   = static_cast<int>((0 + range_rad - angle_min) / angle_increment);
 
         start_idx = std::max(0, start_idx);
         end_idx   = std::min(total_beams - 1, end_idx);
 
         bool obstacle_detected = false;
-        double min_dist = 10.0; // large number
+        double min_dist = 10.0;
 
         for (int i = start_idx; i <= end_idx; i++)
         {
@@ -55,19 +58,19 @@ private:
 
         if (obstacle_detected)
         {
-            ROS_WARN("OBSTACLE AHEAD! Closest distance: %.2f m", min_dist);
+            RCLCPP_WARN(this->get_logger(), "OBSTACLE AHEAD! Closest distance: %.2f m", min_dist);
         }
         else
         {
-            ROS_INFO("Clear ahead. Min dist: %.2f m", min_dist);
+            RCLCPP_INFO(this->get_logger(), "Clear ahead. Min dist: %.2f m", min_dist);
         }
     }
 };
 
 int main(int argc, char** argv)
 {
-    ros::init(argc, argv, "front_obstacle_detector");
-    ObstacleDetector detector;
-    ros::spin();
+    rclcpp::init(argc, argv);
+    rclcpp::spin(std::make_shared<ObstacleDetector>());
+    rclcpp::shutdown();
     return 0;
 }

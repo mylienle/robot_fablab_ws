@@ -1,65 +1,60 @@
 #ifndef GUIDANCE_H
 #define GUIDANCE_H
 
-#include <ros/ros.h>
+#include <rclcpp/rclcpp.hpp>
 #include <pid.h>
-#include <utils/cmd_vel.h>
-#include <utils/pose_robot.h>
-#include <utils/waypoints.h>
-#include <tf2_msgs/TFMessage.h>
-#include <geometry_msgs/PoseWithCovarianceStamped.h>
-#include <std_msgs/Bool.h>
-#include <sensor_msgs/LaserScan.h>
+#include <utils/msg/cmd_vel.hpp>
+#include <utils/msg/pose_robot.hpp>
+#include <utils/msg/waypoints.hpp>
+#include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
+#include <sensor_msgs/msg/laser_scan.hpp>
+#include <vector>
+#include <utility>
 
-// using namespace utils;
 #define PI 3.14159265358979323846
 
-double x = 0.0;
-double y = 0.0;
-double roll = 0.0;
-double pitch = 0.0;
+extern rclcpp::Node::SharedPtr g_guidance_node;
 
-double alpha_k = 0.0;
-double s_k_1 = 0.0;
-double cross_track = 0.0;
-double long_track = 0.0;
-double delta = 0.0;
-double delta_max = 0.8;
-double delta_min = 0.5;
+double x;
+double y;
+double roll;
+double pitch;
+
+double alpha_k;
+double s_k_1;
+double cross_track;
+double long_track;
+double delta;
+double delta_max;
+double delta_min;
 double target_heading;
-double heading_error = 0.0;
+double heading_error;
 
-double angular_z = 0.0;
-double linear_x = 0.0;
-double dist_to_goal = 0.0;
-double perc_dist = 0.0; 
+double angular_z;
+double linear_x;
+double dist_to_goal;
+double perc_dist;
 double LINEAR_SPEED;
 double ANGULAR_SPEED;
 double GOAL_RADIUS;
 double GOAL_RADIUS_GOAL;
-double MAX_LINEAR_SPEED, min_speed ;
+double MAX_LINEAR_SPEED, min_speed;
 double MAX_ANGULAR_SPEED;
 float cycle;
 float KD;
-double filtered_linear_x = 0.0;
-double filtered_angular_z = 0.0;
-int cnt = 0;
+double filtered_linear_x;
+double filtered_angular_z;
+int cnt;
 int drive, direct;
 float theta;
 std::vector<std::pair<double, double>> wp;
 std::vector<bool> wp_is_home;
-bool has_published_arrival = false;  // Flag de tranh spam MQTT arrival
+bool has_published_arrival;
 
+rclcpp::TimerBase::SharedPtr loopControl;
+rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr sub_scan;
+rclcpp::Subscription<utils::msg::Waypoints>::SharedPtr sub_wp;
+rclcpp::Publisher<utils::msg::CmdVel>::SharedPtr pub;
+rclcpp::Subscription<geometry_msgs::msg::PoseWithCovarianceStamped>::SharedPtr sub_amcl;
 
-
-// double wp[][2] = {
-//     {13.1728434585, 11.4516193091},
-//     {7.69544647905, 17.9154257326}
-// };
-ros::Timer loopControl; 
-ros::Subscriber sub_scan;
-ros::Subscriber sub_wp;
-ros::Publisher pub;
-ros::Subscriber sub_amcl;
-ros::Publisher zones_pub;
 #endif

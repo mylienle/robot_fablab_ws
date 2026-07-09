@@ -1,7 +1,7 @@
 #ifndef PID_H
 #define PID_H
 
-#include <ros/ros.h>
+#include <rclcpp/rclcpp.hpp>
 
 class PID {
 private:
@@ -12,6 +12,6 @@ private:
     double derivate = 0;
     double filter_derivate = 0;
 public:
-    double pid(double error, float kp, float kd);
+    double pid(double error, float kp, float kd, const rclcpp::Clock::SharedPtr & clock);
 };
 #endif

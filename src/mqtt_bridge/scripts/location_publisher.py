@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import sys
 import signal
@@ -25,7 +25,7 @@ class LocationPublisherOnce(MQTTTemplate):
 
 def main():
     if len(sys.argv) < 4:
-        print("Usage: python2 location_publisher.py <x> <y> <theta>")
+        print("Usage: python3 location_publisher.py <x> <y> <theta>")
         return 1
 
     try:

@@ -1,24 +1,29 @@
 <?xml version="1.0"?>
-<package format="2">
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
   <name>launch_manager</name>
   <version>0.1.0</version>
   <description>Top-level launch files for robot fablab navigation stack</description>
   <maintainer email="duy@todo.todo">bach</maintainer>
   <license>MIT</license>
 
-  <buildtool_depend>catkin</buildtool_depend>
-  <exec_depend>amcl</exec_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
   <exec_depend>cmd_vel</exec_depend>
   <exec_depend>guidance_node</exec_depend>
-  <exec_depend>imu_bno055</exec_depend>
-  <exec_depend>map_server</exec_depend>
   <exec_depend>publish_mqtt</exec_depend>
   <exec_depend>robot_fablab</exec_depend>
   <exec_depend>robot_localization</exec_depend>
-  <exec_depend>rplidar_ros</exec_depend>
-  <exec_depend>rviz</exec_depend>
   <exec_depend>subscribe_mqtt</exec_depend>
   <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
 
-  <export/>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
 </package>
