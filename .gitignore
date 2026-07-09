@@ -1,9 +1,14 @@
 /.catkin_workspace
 /.vscode
+/.idea
 /build
 /devel
 /log
 src/ros-imu-bno055
+src/.vscode
+
+# Runtime / test data
+src/cmd_vel/csv_data/
 
 # Python cache files
 __pycache__/

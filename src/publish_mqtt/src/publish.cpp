@@ -3,30 +3,39 @@
 #include <tf/transform_broadcaster.h>
 #include <geometry_msgs/TransformStamped.h>
 #include <tf/transform_datatypes.h>
+#include <ros/package.h>
+#include <sstream>
 
 static volatile int g_should_exit = 0;
 
+static std::string mqttScriptsDir()
+{
+    return ros::package::getPath("mqtt_bridge") + "/scripts";
+}
+
+static std::string runMqttScript(const std::string& script_name, const std::string& args)
+{
+    std::ostringstream cmd;
+    cmd << "cd \"" << mqttScriptsDir() << "\" && setsid timeout 2 python2 "
+        << script_name << args << " &";
+    return cmd.str();
+}
+
 void publishMQTTVelocity(double v_left_mps, double v_right_mps)
 {
-    // Don't publish if we're shutting down
     if (g_should_exit) {
         return;
     }
-    
-    // Path to the Python velocity publisher (kept as-is)
-    const std::string python_script = "/home/nvidia/robot_fablab_ws/src/MQTT/velocity_publisher.py";
 
-    // Build command with fixed precision and timeout, run in background with process group
-    std::ostringstream cmd;
-    cmd.setf(std::ios::fixed);
-    cmd << std::setprecision(6)
-        << "setsid timeout 2 python2 \"" << python_script << "\" "
-        << v_left_mps << ' ' << v_right_mps << " &";
+    std::ostringstream args;
+    args.setf(std::ios::fixed);
+    args << std::setprecision(6) << " " << v_left_mps << ' ' << v_right_mps;
+    std::string cmd = runMqttScript("velocity_publisher.py", args.str());
 
     // std::cout << "Publishing MQTT velocity (m/s): v_left=" << std::fixed << std::setprecision(3)
     //           << v_left_mps << ", v_right=" << v_right_mps << std::endl;
 
-    int result = std::system(cmd.str().c_str());
+    int result = std::system(cmd.c_str());
     if (result == 0)
     {
         // std::cout << "MQTT velocity sent successfully!" << std::endl;
@@ -43,9 +52,9 @@ void publishMQTTLocation(double x, double y, double theta) {
         return;
     }
     
-    const std::string python_script = "/home/nvidia/robot_fablab_ws/src/MQTT/location_publisher.py";
-    std::string command = std::string("setsid timeout 2 python2 \"") + python_script + "\" " +
-                         std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(theta) + " &";
+    std::string command = runMqttScript(
+        "location_publisher.py",
+        " " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(theta));
     
     // std::cout << "Publishing MQTT location: x=" << x << ", y=" << y << ", theta=" << theta << std::endl;
     

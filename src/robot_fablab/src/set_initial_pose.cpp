@@ -1,4 +1,5 @@
 #include <ros/ros.h>
+#include <ros/package.h>
 #include <geometry_msgs/PoseWithCovarianceStamped.h>
 #include <yaml-cpp/yaml.h>
 #include <fstream>
@@ -17,9 +18,7 @@ int main(int argc, char** argv)
     ROS_WARN("Waiting 3 seconds for AMCL to be ready...");
     std::this_thread::sleep_for(std::chrono::seconds(3));
 
-    // Load YAML
-    // std::string yaml_file = "/home/huypi/robot_fablab_ws/src/robot_fablab/config/initial_pose.yaml";
-    std::string yaml_file = "/home/nvidia/robot_fablab_ws/src/robot_fablab/config/initial_pose.yaml";
+    std::string yaml_file = ros::package::getPath("robot_fablab") + "/config/initial_pose.yaml";
     YAML::Node config;
     try {
         config = YAML::LoadFile(yaml_file);

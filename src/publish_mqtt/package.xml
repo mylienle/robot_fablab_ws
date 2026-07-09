@@ -59,6 +59,7 @@
   <exec_depend>std_msgs</exec_depend>
   <build_depend>utils</build_depend>
   <exec_depend>utils</exec_depend>
+  <exec_depend>mqtt_bridge</exec_depend>
   <build_depend>message_runtime</build_depend>
   <exec_depend>message_runtime</exec_depend>
 

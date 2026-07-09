@@ -1,0 +1,44 @@
+﻿# Catkin build artifacts
+build/
+devel/
+log/
+install/
+
+# IDE / editor
+.idea/
+.vscode/
+src/.vscode/
+
+# Third-party SDK (vendored, hiếm khi sửa)
+src/rplidar_ros/sdk/
+src/rplidar_ros/launch/
+
+# Nav stack tham khảo — không dùng cho fablab robot
+src/rover_2dnav/
+
+# Gazebo worlds (file lớn, ít sửa)
+src/robot_fablab/worlds/
+
+# Dữ liệu runtime / log test
+src/cmd_vel/csv_data/
+src/draft
+
+# Binary & asset nặng
+*.pgm
+*.pbstream
+*.bag
+*.so
+*.o
+*.a
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# ROS / git noise
+.git/
+.catkin_workspace
+
+# External dep (clone riêng)
+src/ros-imu-bno055/

@@ -6,10 +6,11 @@
 #include <sstream>
 #include <map>
 #include <vector>
-#include <chrono> // For time measurement
+#include <chrono>
 #include <ctime>
 #include <iomanip>
 #include <fstream>
+#include <ros/package.h>
 #include <sensor_msgs/Imu.h>
 #include <geometry_msgs/PoseWithCovarianceStamped.h>
 #include <tf/transform_datatypes.h> // add this line
@@ -51,13 +52,13 @@ static const std::map<std::vector<uint8_t>, std::pair<std::string, std::string>>
 // Simple function to publish MQTT message via Python script
 void publishMQTTMessage(const std::string &user_name, const std::string &mqtt_msg, const std::string &timestamp)
 {
-    // Don't publish if we're shutting down
     if (g_should_exit) {
         return;
     }
-    
-    std::string python_script = "/home/nvidia/robot_fablab_ws/src/MQTT/name_publisher.py";
-    std::string command = "setsid timeout 2 python2 " + python_script + " \"" + mqtt_msg + "\" \"" + user_name + "\" \"" + timestamp + "\" &";
+
+    const std::string script_dir = ros::package::getPath("mqtt_bridge") + "/scripts";
+    std::string command = "cd \"" + script_dir + "\" && setsid timeout 2 python2 name_publisher.py \""
+        + mqtt_msg + "\" \"" + user_name + "\" \"" + timestamp + "\" &";
 
     // std::cout << "Publishing MQTT message for " << user_name << " at " << timestamp << ": " << mqtt_msg << std::endl;
     int result = system(command.c_str());
@@ -428,7 +429,7 @@ std::string generateCSVFileName()
     std::time_t now_time = std::chrono::system_clock::to_time_t(now);
     
     std::stringstream filename;
-    filename << "/home/nvidia/robot_fablab_ws/src/cmd_vel/csv_data/can_data_";
+    filename << ros::package::getPath("cmd_vel") << "/csv_data/can_data_";
     filename << std::put_time(std::localtime(&now_time), "%Y%m%d_%H%M%S");
     filename << ".csv";
     
@@ -504,12 +505,11 @@ void CntBytes(const ros::TimerEvent &event)
     
     // Publish telemetry data to MQTT (non-blocking, low overhead)
     if (!g_should_exit) {
-        std::string python_script = "/home/nvidia/robot_fablab_ws/src/MQTT/telemetry_publisher.py";
+        const std::string script_dir = ros::package::getPath("mqtt_bridge") + "/scripts";
         std::stringstream command;
-        // Sử dụng nohup để tránh zombie processes
-        command << "nohup python2 " << python_script << " " 
-                << cnt_receive_imu << " " 
-                << cnt_receive_odom << " " 
+        command << "cd \"" << script_dir << "\" && nohup python2 telemetry_publisher.py "
+                << cnt_receive_imu << " "
+                << cnt_receive_odom << " "
                 << cnt_send << " >/dev/null 2>&1 &";
         
         system(command.str().c_str());

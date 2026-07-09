@@ -1,5 +1,6 @@
 
 #include <guidance.h>
+#include <ros/package.h>
 #include <gazebo_msgs/ModelStates.h>
 #include <geometry_msgs/Twist.h>
 #include <geometry_msgs/PoseWithCovarianceStamped.h>
@@ -188,8 +189,8 @@ void tranfer_wp() {
                 ROS_WARN("Publishing arrival status to MQTT...");
                 ROS_WARN("========================================");
 
-                // Goi Python script de publish MQTT arrival
-                std::string script_path = "python /home/nvidia/robot_fablab_ws/src/MQTT/publish_arrival.py";
+                std::string script_dir = ros::package::getPath("mqtt_bridge") + "/scripts";
+                std::string script_path = "cd \"" + script_dir + "\" && python2 publish_arrival.py";
                 int result = system(script_path.c_str());
 
                 if (result == 0) {

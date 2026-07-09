@@ -71,7 +71,7 @@ include_directories(include {$catkin_INCLUDE_DIRS})
 # )
 
 ## Generate added messages and services with any dependencies listed here
-# generate_messages(    ros::spin();
+# generate_messages(
 #   DEPENDENCIES
 #   std_msgs
 # )
