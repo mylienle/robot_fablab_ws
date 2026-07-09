@@ -9,6 +9,7 @@ project(robot_fablab)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
   roscpp
+  rospy
   geometry_msgs
 )
 
@@ -149,6 +150,11 @@ add_executable(set_initial_pose src/set_initial_pose.cpp)
 target_link_libraries(set_initial_pose
   ${catkin_LIBRARIES}
   yaml-cpp
+)
+
+catkin_install_python(PROGRAMS
+  scripts/fake_robot_sim.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
 #############
