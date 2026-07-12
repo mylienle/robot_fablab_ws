@@ -15,10 +15,11 @@ def generate_launch_description():
             actions=[
                 Node(
                     package='guidance_node',
-                    executable='guidance_node',
+                    executable='guidance_node.py',
                     name='Guidance',
                     output='screen',
                     parameters=[{
+                        'waypoint_mode': 0,
                         'linear_speed': 0.3,
                         'angular_speed': 0.5,
                         'goal_radius': 0.3,

@@ -27,7 +27,7 @@ sudo apt install ros-humble-robot-localization ros-humble-nav2-amcl \
   ros-humble-cartographer-ros ros-humble-tf-transformations
 
 # Python MQTT
-sudo apt install python3-paho-mqtt python3-serial
+sudo apt install python3-paho-mqtt python3-serial python3-yaml
 
 # LiDAR driver ROS 2 (thay cho rplidar_ros ROS1)
 cd src && git clone https://github.com/Slamtec/sllidar_ros2.git
@@ -106,6 +106,7 @@ export MQTT_PASSWORD=your-password
 
 - Build: `catkin_make` → `colcon build`
 - Launch: `roslaunch pkg file.launch` → `ros2 launch pkg file.launch.py`
-- Messages: `utils/CmdVel` (C++), `utils.msg.CmdVel` (Python)
+- Messages: `utils.msg.CmdVel` (Python)
+- **Tất cả ROS nodes custom đã chuyển sang Python (`rclpy`)** — không còn `rclcpp`
 - `rplidar_ros` (ROS1) đã bị bỏ qua khi build; dùng `sllidar_ros2` thay thế
 - MQTT scripts: Python 3 (`python3`)

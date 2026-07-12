@@ -83,7 +83,7 @@ def generate_launch_description():
 
     can_node = Node(
         package='cmd_vel',
-        executable='can_node',
+        executable='can_node.py',
         name='Cmd_vel',
         output='screen',
         condition=IfCondition(can_enabled),
@@ -96,7 +96,7 @@ def generate_launch_description():
 
     publish_mqtt = Node(
         package='publish_mqtt',
-        executable='publish_mqtt_node',
+        executable='publish_mqtt_node.py',
         name='Mqtt',
         output='screen',
         condition=IfCondition(mqtt_enabled),
@@ -188,7 +188,7 @@ def generate_launch_description():
 
     set_initial_pose = Node(
         package='robot_fablab',
-        executable='set_initial_pose',
+        executable='set_initial_pose.py',
         name='set_initial_pose',
         output='screen',
     )
@@ -209,7 +209,7 @@ def generate_launch_description():
 
     guidance = Node(
         package='guidance_node',
-        executable='guidance_node',
+        executable='guidance_node.py',
         name='Guidance',
         output='screen',
         condition=IfCondition(guidance_enabled),

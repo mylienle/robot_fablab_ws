@@ -49,7 +49,7 @@ def generate_launch_description():
 
     guidance = Node(
         package='guidance_node',
-        executable='guidance_node',
+        executable='guidance_node.py',
         name='Guidance',
         output='screen',
         parameters=[{
