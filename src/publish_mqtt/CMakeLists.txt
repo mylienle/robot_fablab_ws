@@ -9,6 +9,7 @@ project(publish_mqtt)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
   roscpp
+  roslib
   std_msgs
   utils
   message_runtime

@@ -10,6 +10,7 @@ project(robot_fablab)
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   rospy
+  roslib
   geometry_msgs
 )
 
